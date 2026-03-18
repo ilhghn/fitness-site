@@ -1,0 +1,475 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日训练计划</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin: 25px 0 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .checkbox {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #667eea;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .checkbox.checked {
+            background: #667eea;
+            color: white;
+        }
+
+        .task-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .task-name:hover {
+            color: #667eea;
+        }
+
+        .task-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .target-num {
+            font-size: 14px;
+            color: #666;
+            background: #f5f5f5;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .current-num {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .add-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-btn:hover {
+            background: #5a6fd6;
+            transform: scale(1.1);
+        }
+
+        .add-btn:active {
+            transform: scale(0.95);
+        }
+
+        .task-image {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .task-image.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .task-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .task-card.completed {
+            opacity: 0.7;
+        }
+
+        .task-card.completed .task-name {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .task-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .task-left {
+                width: 100%;
+            }
+
+            .task-right {
+                width: 100%;
+                justify-content: flex-start;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏋️ 每日训练计划</h1>
+
+        <!-- 起床时 -->
+        <div class="section-title">🌅 起床时</div>
+
+        <div class="task-card" data-id="1">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">躺卧拉伸</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">21个</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task01_lying_stretch.jpg" alt="躺卧拉伸">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="2">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">超级胳膊反向拉伸</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">左右各12个</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task02_arm_reverse_stretch.jpg" alt="超级胳膊反向拉伸">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="3">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">下压前屈</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">左右各27个</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task03_press_forward_bend.jpg" alt="下压前屈">
+            </div>
+        </div>
+
+        <!-- 任意时间 -->
+        <div class="section-title">🕐 任意时间</div>
+
+        <div class="task-card" data-id="4">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">热身六分钟</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">6分钟</span>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task04_warmup.jpg" alt="热身六分钟">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="5">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">体侧拉伸</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">左右各12个</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task05_side_stretch.jpg" alt="体侧拉伸">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="6">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">摸高</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">22个做6组</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task06_jump_reach.jpg" alt="摸高">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="7">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">极限摸高</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">3个做9组</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task07_extreme_jump_reach.jpg" alt="极限摸高">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="8">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">超级跳绳</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">5个做10组</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task08_super_jump_rope.jpg" alt="超级跳绳">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="9">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">踮脚尖</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">6个做5组</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task09_calf_raise.jpg" alt="踮脚尖">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="10">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">超级站立摸脚</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">20个</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task10_standing_touch.jpg" alt="超级站立摸脚">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="11">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">撑地三部曲</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">7组</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task11_plank_progression.jpg" alt="撑地三部曲">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="12">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">超级交替摸脚</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">左右各16个</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task12_alternating_touch.jpg" alt="超级交替摸脚">
+            </div>
+        </div>
+
+        <div class="task-card" data-id="13">
+            <div class="task-header">
+                <div class="task-left">
+                    <div class="checkbox" onclick="toggleCheck(this)">☐</div>
+                    <div class="task-name" onclick="toggleImage(this)">跳绳</div>
+                </div>
+                <div class="task-right">
+                    <span class="target-num">106做7组</span>
+                    <span class="current-num">0</span>
+                    <button class="add-btn" onclick="addNum(this)">+</button>
+                </div>
+            </div>
+            <div class="task-image">
+                <img src="images/task13_jump_rope_basic.jpg" alt="跳绳">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 切换复选框状态
+        function toggleCheck(checkbox) {
+            if (checkbox.classList.contains('checked')) {
+                checkbox.classList.remove('checked');
+                checkbox.textContent = '☐';
+                checkbox.closest('.task-card').classList.remove('completed');
+            } else {
+                checkbox.classList.add('checked');
+                checkbox.textContent = '✓';
+                checkbox.closest('.task-card').classList.add('completed');
+            }
+        }
+
+        // 切换图片显示/隐藏
+        function toggleImage(taskName) {
+            const taskCard = taskName.closest('.task-card');
+            const taskImage = taskCard.querySelector('.task-image');
+            taskImage.classList.toggle('show');
+        }
+
+        // 数字+1，超过30重置为0
+        function addNum(btn) {
+            const currentNum = btn.previousElementSibling;
+            let num = parseInt(currentNum.textContent);
+            num = (num + 1) > 30 ? 0 : num + 1;
+            currentNum.textContent = num;
+        }
+    </script>
+</body>
+</html>
